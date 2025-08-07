@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>edit doctor profile page</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f8f8;
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .profile-form {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button, a.button {
+            display: inline-block;
+            text-align: center;
+            text-decoration: none;
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-right: 10px;
+        }
+
+        button:hover, a.button:hover {
+            background-color: #45a049;
+        }
+
+        .actions {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<h1>edit doctor profile</h1>
+
+<div class="profile-form">
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        
+        <div class="actions">
+            <button type="submit">save</button>
+            <a href="{% url 'doctor_profile' %}" class="button">back to profile</a>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>
+

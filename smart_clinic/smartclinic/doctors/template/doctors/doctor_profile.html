@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title> doctor profile </title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+            background-color: #f8f8f8;
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .profile-form {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            background-color: #f1f1f1;
+            color: #333;
+        }
+
+        a {
+            display: inline-block;
+            text-align: center;
+            text-decoration: none;
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 8px;
+           
+        }
+
+        a:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+<h1> doctor profile</h1>
+
+<div class="profile-form">
+    <form>
+        <label>name:</label>
+        <input type="text" value="{{ doctor.name }}" readonly>
+
+        <label>email:</label>
+        <input type="email" value="{{ doctor.email }}" readonly>
+
+        <label>Specialization</label>
+        <input type="text" value="{{ doctor.specialization }}" readonly>
+
+        <label>phone number:</label>
+        <input type="text" value="{{ doctor.phone }}" readonly>
+
+        <label>gender:</label>
+        <input type="text" value="{{ doctor.get_gender_display }}" readonly>
+
+        <label>available:</label>
+        <input type="text" value="{{ doctor.available }}" readonly>
+
+        <a href="{% url 'edit_doctor_profile' %}">edit-doctor-profile</a>
+        <a href="{% url 'doctor_profile-by-id' doctor.id %}">dr. Profile</a>
+
+    </form>
+</div>
+
+</body>
+</html>
